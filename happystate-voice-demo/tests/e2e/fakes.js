@@ -10,6 +10,22 @@
  */
 (() => {
   window.__spoken = [];
+  // マイクストリームの追跡（通話終了後に停止されたか確認するため）
+  window.__streams = [];
+  if (navigator.mediaDevices?.getUserMedia) {
+    const orig = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getUserMedia = async (c) => {
+      if (window.__denyMic) {
+        const e = new Error('Permission denied');
+        e.name = 'NotAllowedError';
+        throw e;
+      }
+      const st = await orig(c);
+      window.__streams.push(st);
+      return st;
+    };
+  }
+  window.__liveTracks = () => window.__streams.flatMap((s) => s.getTracks()).filter((t) => t.readyState === 'live').length;
   window.__recStarts = 0;
   window.__recActive = false;
   window.__speaking = false;
@@ -40,8 +56,11 @@
       }
     }
     _end() {
-      window.__recActive = false;
-      if (current === this) current = null;
+      // 既に別のインスタンスが開始されている場合は状態を上書きしない
+      if (current === this) {
+        window.__recActive = false;
+        current = null;
+      }
       clearTimeout(this._timer);
       this.onend && this.onend();
     }
@@ -49,8 +68,10 @@
       this._end();
     }
     abort() {
-      window.__recActive = false;
-      if (current === this) current = null;
+      if (current === this) {
+        window.__recActive = false;
+        current = null;
+      }
       clearTimeout(this._timer);
     }
     _emit(text, isFinal) {

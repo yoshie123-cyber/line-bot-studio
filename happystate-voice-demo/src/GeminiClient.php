@@ -77,7 +77,7 @@ final class GeminiClient
         $timeout = (int) ($this->settings['timeout_seconds'] ?? 10);
         $res = ($this->transport)($url, $headers, json_encode($body, JSON_UNESCAPED_UNICODE) ?: '{}', $timeout);
 
-        if ($res['error'] !== null) {
+        if (($res['error'] ?? null) !== null) {
             throw new GeminiException($res['error'] === 'timeout' ? 'timeout' : 'network');
         }
         $status = (int) $res['status'];

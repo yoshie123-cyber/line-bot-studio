@@ -19,7 +19,7 @@ use HappyState\VoiceDemo\IndustryConfig;
 use HappyState\VoiceDemo\JsonStore;
 use HappyState\VoiceDemo\RateLimiter;
 
-$appRoot = getenv('HS_APP_ROOT') ?: dirname(__DIR__, 2);
+$appRoot = getenv('HS_APP_ROOT') ?: ($_SERVER['HS_APP_ROOT'] ?? $_SERVER['REDIRECT_HS_APP_ROOT'] ?? dirname(__DIR__, 2));
 require $appRoot . '/src/bootstrap.php';
 
 try {

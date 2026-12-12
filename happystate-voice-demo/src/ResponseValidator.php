@@ -106,14 +106,14 @@ final class ResponseValidator
         if (!is_string($reply)) {
             return ['ok' => false, 'reason' => 'reply_type'];
         }
-        $reply = self::cleanText($reply);
-        if ($reply === '' || mb_strlen($reply) > self::MAX_REPLY) {
-            return ['ok' => false, 'reason' => 'reply_length'];
-        }
         foreach (self::FORBIDDEN_REPLY as $re) {
             if (preg_match($re, $reply)) {
                 return ['ok' => false, 'reason' => 'reply_forbidden'];
             }
+        }
+        $reply = self::cleanText($reply);
+        if ($reply === '' || mb_strlen($reply) > self::MAX_REPLY) {
+            return ['ok' => false, 'reason' => 'reply_length'];
         }
         if (!is_bool($raw['end_call'] ?? null)) {
             return ['ok' => false, 'reason' => 'end_call_type'];
