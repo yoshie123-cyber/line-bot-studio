@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="same-origin">
+  <title>AI電話受付を体験する｜HAPPY STATE AI電話受付デモ</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <div class="hs-voice-demo" id="hs-voice-demo" data-industry="">
+    <header class="hsv-header">
+      <div class="hsv-brand">
+        <span class="hsv-brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        </span>
+        <span class="hsv-brand__name">HAPPY STATE</span>
+        <span class="hsv-brand__product">AI電話受付 デモ</span>
+      </div>
+      <span class="hsv-badge hsv-badge--demo">デモ環境・実際の発信は行われません</span>
+    </header>
+
+    <main id="main" class="hsv-main">
+      <!-- ============ 開始画面 ============ -->
+      <section class="hsv-screen" id="screen-start" aria-labelledby="start-title">
+        <div class="hsv-hero">
+          <p class="hsv-eyebrow">AI VOICE RECEPTION DEMO</p>
+          <h1 id="start-title" class="hsv-title">AI電話受付を体験する</h1>
+          <p class="hsv-lead">電話マークを押すだけ。実際にAIと会話し、電話受付の仕組みをご体験いただけます。</p>
+        </div>
+
+        <fieldset class="hsv-industries">
+          <legend class="hsv-step"><span class="hsv-step__num">1</span>体験する業種を選んでください</legend>
+          <div class="hsv-industries__grid" role="radiogroup" aria-label="業種">
+            <label class="hsv-card hsv-industry" data-industry="real_estate">
+              <input type="radio" name="industry" value="real_estate" class="hsv-industry__input">
+              <span class="hsv-industry__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg>
+              </span>
+              <span class="hsv-industry__body">
+                <span class="hsv-industry__name">不動産管理会社向け</span>
+                <span class="hsv-industry__desc">入居者対応、設備トラブル、物件問い合わせ、営業電話などを、問い合わせ内容に応じて振り分けます。</span>
+              </span>
+              <span class="hsv-industry__check" aria-hidden="true"></span>
+            </label>
+            <label class="hsv-card hsv-industry" data-industry="plumbing">
+              <input type="radio" name="industry" value="plumbing" class="hsv-industry__input">
+              <span class="hsv-industry__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 8h8a3 3 0 0 1 3 3v2M4 5v6M15 13h2M16 16.5c0 1.4-1 2.5-2 2.5s-2-1.1-2-2.5S14 13 14 13s2 2.1 2 3.5z"/></svg>
+              </span>
+              <span class="hsv-industry__body">
+                <span class="hsv-industry__name">水道設備会社向け</span>
+                <span class="hsv-industry__desc">水漏れ、水道管の凍結、トイレ詰まり、修理依頼などを受け付け、必要な情報を整理します。</span>
+              </span>
+              <span class="hsv-industry__check" aria-hidden="true"></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="hsv-launch" id="launch" hidden>
+          <p class="hsv-step"><span class="hsv-step__num">2</span>電話マークを押して通話を開始</p>
+          <div class="hsv-launch__inner">
+            <div class="hsv-call-wrap">
+              <span class="hsv-pulse" aria-hidden="true"></span>
+              <button type="button" class="hsv-call-btn" id="btn-call" aria-describedby="launch-note">
+                <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+                <span class="visually-hidden">通話を開始する</span>
+              </button>
+            </div>
+            <p class="hsv-launch__label" id="launch-label">通話を開始する</p>
+            <button type="button" class="hsv-link-btn" id="btn-text-start">マイクを使わず、テキストで体験する</button>
+            <div id="turnstile-box" class="hsv-turnstile" hidden></div>
+          </div>
+
+          <ul class="hsv-chips" aria-label="体験の条件">
+            <li>登録不要</li>
+            <li>電話番号入力不要</li>
+            <li>無料体験</li>
+            <li>1回最大<span data-bind="max-minutes">2</span>分</li>
+            <li>実際の電話発信は行われません</li>
+          </ul>
+
+          <div class="hsv-notice" id="launch-note">
+            <h2 class="hsv-notice__title">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 8v5m0 3h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+              ご利用前にご確認ください
+            </h2>
+            <ul>
+              <li><strong>実際の氏名・住所・電話番号・契約情報などは話さないでください。</strong>物件名などは架空の名称でお試しください。</li>
+              <li>音声認識はブラウザの機能を使用します。ブラウザによっては、音声がブラウザ提供元の音声認識サービスに送信される場合があります。</li>
+              <li id="note-gemini">生成AI会話モードでは、認識されたテキストが Google の Gemini API に送信されます。</li>
+              <li>録音や会話内容の保存は行いません。通話内容は通話終了時に破棄されます。</li>
+              <li>このデモの判断（緊急度など）は暫定的な分類であり、専門家による安全判断の代わりにはなりません。火災・ガス漏れなど緊急時は、119番など適切な緊急窓口へご連絡ください。</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="hsv-env" id="env-status" role="status"></p>
+        <p class="hsv-error" id="start-error" role="alert" hidden></p>
+      </section>
+
+      <!-- ============ 通話画面 ============ -->
+      <section class="hsv-screen" id="screen-call" aria-labelledby="call-title" hidden>
+        <h1 id="call-title" class="visually-hidden">AI電話受付デモ 通話中</h1>
+        <div class="hsv-call-layout">
+          <div class="hsv-card hsv-callpanel">
+            <div class="hsv-callpanel__top">
+              <div>
+                <p class="hsv-callpanel__who" id="call-who">不動産管理会社 AI受付</p>
+                <p class="hsv-mode" id="mode-badge"></p>
+              </div>
+              <div class="hsv-timer" aria-label="通話時間">
+                <span><span class="hsv-timer__label">経過</span><span class="hsv-timer__value" id="time-elapsed">0:00</span></span>
+                <span><span class="hsv-timer__label">残り</span><span class="hsv-timer__value" id="time-remaining">2:00</span></span>
+              </div>
+            </div>
+
+            <div class="hsv-state" data-state="preparing" id="call-state" role="status" aria-live="polite">
+              <span class="hsv-state__dot" aria-hidden="true"></span>
+              <span id="call-state-text">接続準備中</span>
+            </div>
+
+            <div class="hsv-wave">
+              <canvas id="wave" width="560" height="96" aria-hidden="true"></canvas>
+              <p class="hsv-wave__label" id="wave-label"></p>
+            </div>
+
+            <div class="hsv-controls">
+              <button type="button" class="hsv-ctrl" id="btn-mute" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+                <span id="btn-mute-text">ミュート</span>
+              </button>
+              <button type="button" class="hsv-ctrl hsv-ctrl--end" id="btn-end">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .4-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a1 1 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67a1 1 0 0 1 0 1.41l-2.48 2.48c-.18.18-.43.29-.71.29a1 1 0 0 1-.7-.28 11.3 11.3 0 0 0-2.66-1.85 1 1 0 0 1-.56-.9v-3.1A15 15 0 0 0 12 9z"/></svg>
+                <span>通話終了</span>
+              </button>
+              <button type="button" class="hsv-ctrl" id="btn-text" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 6h18v10H8l-5 4z"/></svg>
+                <span id="btn-text-text">テキスト入力</span>
+              </button>
+            </div>
+
+            <div class="hsv-transcript">
+              <h2 class="hsv-subtitle">リアルタイム文字起こし</h2>
+              <ol class="hsv-log" id="log" role="log" aria-live="polite" aria-relevant="additions"></ol>
+              <p class="hsv-interim" id="interim" aria-hidden="true" hidden></p>
+            </div>
+
+            <form class="hsv-textform" id="text-form" hidden>
+              <label for="text-input" class="hsv-textform__label">テキストで話す</label>
+              <div class="hsv-textform__row">
+                <input type="text" id="text-input" autocomplete="off" maxlength="200" placeholder="例：キッチンで水漏れしています" enterkeyhint="send">
+                <button type="submit" class="hsv-btn hsv-btn--primary" id="text-send">送信</button>
+              </div>
+            </form>
+            <p class="hsv-callnote" id="call-note" role="status"></p>
+          </div>
+
+          <aside class="hsv-card hsv-ticket" aria-labelledby="ticket-title">
+            <div class="hsv-ticket__head">
+              <h2 id="ticket-title" class="hsv-subtitle">受付情報（リアルタイム）</h2>
+              <span class="hsv-status-pill" id="ticket-status">受付中</span>
+            </div>
+            <dl class="hsv-fields" id="ticket-fields"></dl>
+            <p class="hsv-fineprint">緊急度は暫定的な分類で、専門家による安全判断の代わりにはなりません。対応方法は「本番環境で想定される対応」であり、このデモでは担当者への転送・通知・手配は行いません。</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ 結果画面 ============ -->
+      <section class="hsv-screen" id="screen-result" aria-labelledby="result-title" hidden>
+        <div class="hsv-hero hsv-hero--compact">
+          <p class="hsv-eyebrow">RESULT</p>
+          <h1 id="result-title" class="hsv-title" tabindex="-1">AI電話受付の体験が完了しました</h1>
+          <p class="hsv-result-status" id="result-status"></p>
+        </div>
+        <div class="hsv-result-grid" id="result-cards"></div>
+        <div class="hsv-card hsv-summary">
+          <h2 class="hsv-subtitle">AIによる通話要約</h2>
+          <p class="hsv-summary__source" id="summary-source"></p>
+          <p class="hsv-summary__text" id="summary-text"></p>
+        </div>
+        <div class="hsv-closing">
+          <p>本番のAI電話受付では、このように整理された受付内容を担当者へ共有し、貴社独自の業務ルールに沿って対応方法を振り分けることができます。</p>
+          <p class="hsv-closing__strong">本デモでは実際の電話転送、担当者通知、修理手配は行っていません。</p>
+        </div>
+        <div class="hsv-actions">
+          <button type="button" class="hsv-btn hsv-btn--primary" id="btn-again">もう一度体験する</button>
+          <button type="button" class="hsv-btn hsv-btn--secondary" id="btn-switch">別の業種で体験する</button>
+          <a class="hsv-btn hsv-btn--ghost" id="btn-contact" href="https://happystate.co.jp/contact" target="_blank" rel="noopener">自社専用のAI電話受付について相談する</a>
+        </div>
+        <p class="hsv-remaining" id="remaining-note"></p>
+      </section>
+    </main>
+
+    <footer class="hsv-footer">
+      <p>本ページは AI 電話受付の体験用デモです。業務ルールはデモ用の想定であり、実際の企業の運用ルールを示すものではありません。</p>
+    </footer>
+  </div>
+</body>
+</html>

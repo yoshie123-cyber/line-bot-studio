@@ -1,0 +1,223 @@
+{
+  "_comment": "不動産管理会社向けデモ用業務ルール。実際の管理会社の運用ルールを一律に適用するものではありません。",
+  "id": "real_estate",
+  "label": "不動産管理会社",
+  "company_label": "不動産管理会社",
+  "greeting": "お電話ありがとうございます。不動産管理会社のAI受付でございます。本日はどのようなご用件でしょうか？",
+  "dispatch": "担当者への連絡",
+  "categories": [
+    {
+      "id": "new_property", "label": "新規物件問い合わせ", "policy": "優先連携",
+      "keywords": ["物件を探", "部屋を探", "賃貸マンションを探", "賃貸を探", "マンションを探", "アパートを探", "空室", "空き部屋", "空いている部屋", "入居したい", "借りたい", "住みたい", "物件について", "募集している", "賃貸物件", "賃貸マンション", "賃貸アパート"],
+      "urgency": "中", "handling": "担当者への優先連携",
+      "slots": ["area", "desired"], "required": ["area"],
+      "questions": {
+        "area": "ご希望のエリアをお伺いしてもよろしいでしょうか？",
+        "desired": "ご希望の間取りやご予算など、条件があればお聞かせください。"
+      },
+      "ack": "物件についてのお問い合わせですね。",
+      "closing": "ありがとうございます。本番環境では担当者へお取り次ぎする想定です。こちらはデモのため、実際のお取り次ぎは行われません。"
+    },
+    {
+      "id": "viewing", "label": "内見希望", "policy": "担当者連携",
+      "keywords": ["内見", "内覧", "見学", "部屋を見たい", "物件を見たい", "見に行きたい", "中を見たい"],
+      "urgency": "低", "handling": "担当者確認",
+      "slots": ["property_name", "desired"], "required": ["property_name"],
+      "questions": {
+        "property_name": "内見をご希望の物件名をお聞かせいただけますか？デモですので架空の名称で結構です。",
+        "desired": "ご希望の時間帯の目安などがあればお聞かせください。"
+      },
+      "closing": "承知いたしました。日程は担当者が確認する想定で、本番環境では担当者へお取り次ぎします。こちらはデモのため、実際のお取り次ぎや日程の確定は行われません。"
+    },
+    {
+      "id": "leak", "label": "水漏れ", "policy": "状況と緊急度の確認", "group": "water",  "rank": 1,
+      "keywords": ["水漏れ", "みずもれ", "漏水", "雨漏り", "水が漏れ", "水がもれ", "漏れて", "漏れている", "ポタポタ", "ぽたぽた", "水が垂れ", "したたって", "滴って"],
+      "urgency": "判定保留", "handling": "担当者確認",
+      "slots": ["location", "ongoing", "property_name", "occurrence_time"], "required": ["location", "ongoing"],
+      "questions": { "ongoing": "現在も水が漏れ続けていますか？" },
+      "urgency_rules": [
+        { "when": { "flags": ["spreading"] }, "urgency": "高", "handling": "担当者への優先連携" },
+        { "when": { "flags": ["large_amount"] }, "urgency": "高", "handling": "担当者への優先連携" },
+        { "when": { "slots": { "ongoing": "yes" } }, "urgency": "中", "handling": "担当者確認" },
+        { "when": { "slots": { "ongoing": "no" } }, "urgency": "低", "handling": "担当者確認" }
+      ]
+    },
+    {
+      "id": "pipe_burst", "label": "配管破裂", "policy": "緊急度の確認・優先連携", "group": "water", "rank": 3,
+      "keywords": ["破裂", "配管が割れ", "管が割れ", "水道管が割れ", "配管が破れ", "水道管が破れ", "パイプが割れ", "管が裂け"],
+      "urgency": "高", "handling": "担当者への優先連携",
+      "slots": ["location", "ongoing", "property_name"], "required": ["location", "ongoing"],
+      "questions": { "ongoing": "現在も水が出続けていますか？" },
+      "urgency_rules": [
+        { "when": { "slots": { "ongoing": "no" } }, "urgency": "中", "handling": "担当者への優先連携" }
+      ]
+    },
+    {
+      "id": "freeze", "label": "水道管凍結", "policy": "状況確認・担当者通知", "group": "water", "rank": 2,
+      "keywords": ["凍結", "凍って", "凍った", "凍りつ", "しばれて", "水が出ない", "水が出なく", "水がでない"],
+      "urgency": "中", "handling": "担当者確認",
+      "slots": ["all_taps", "occurrence_time", "property_name"], "required": ["all_taps"],
+      "ack": "水道管の凍結についてですね。",
+      "urgency_rules": [
+        { "when": { "flags": ["large_amount"] }, "urgency": "高", "handling": "担当者への優先連携" }
+      ]
+    },
+    {
+      "id": "toilet_clog", "label": "トイレ詰まり", "policy": "一次受付", "group": "clog", "rank": 2,
+      "keywords": ["トイレ+詰ま", "トイレ+つま", "トイレ+流れな", "トイレ+流れません", "便器+詰ま", "トイレ+逆流"],
+      "urgency": "中", "handling": "担当者確認",
+      "slots": ["overflow", "occurrence_time", "property_name"], "required": ["overflow"],
+      "questions": { "overflow": "便器から水があふれそうな状態でしょうか？" },
+      "urgency_rules": [
+        { "when": { "slots": { "overflow": "yes" } }, "urgency": "高", "handling": "担当者への優先連携" }
+      ]
+    },
+    {
+      "id": "drain_clog", "label": "排水詰まり", "policy": "一次受付", "group": "clog", "rank": 1,
+      "keywords": ["排水+詰ま", "排水口", "流れが悪", "流れにくい", "水が流れない", "水が流れません", "逆流", "排水が", "詰まって", "詰まり"],
+      "urgency": "中", "handling": "担当者確認",
+      "slots": ["location", "overflow", "property_name"], "required": ["location"],
+      "questions": { "location": "どちらの排水が詰まっていますか？" },
+      "urgency_rules": [
+        { "when": { "slots": { "overflow": "yes" } }, "urgency": "高", "handling": "担当者への優先連携" }
+      ]
+    },
+    {
+      "id": "water_heater", "label": "給湯器故障", "policy": "登録された指定業者への案内",
+      "keywords": ["給湯器", "ボイラー", "お湯が出ない", "お湯が出なく", "お湯がでない", "お湯が出ません", "湯が出ない"],
+      "urgency": "中", "handling": "指定窓口への案内",
+      "slots": ["occurrence_time", "property_name"], "required": ["occurrence_time"],
+      "recommended": "登録された指定業者（給湯器）への案内"
+    },
+    {
+      "id": "gas_equipment", "label": "ガス設備故障", "policy": "登録された指定業者への案内",
+      "keywords": ["ガスコンロ", "コンロがつかない", "コンロの火", "ガスがつかない", "ガス+つかない", "ガスメーター", "ガスが止まっ", "ガス+使えない", "ガス設備"],
+      "urgency": "中", "handling": "指定窓口への案内",
+      "slots": ["occurrence_time", "property_name"], "required": ["occurrence_time"],
+      "recommended": "登録された指定業者（ガス設備）への案内"
+    },
+    {
+      "id": "stove", "label": "ストーブ故障", "policy": "登録された指定業者への案内",
+      "keywords": ["ストーブ", "FF式", "ff式", "暖房+つかない", "暖房+動かない", "暖房+壊れ", "暖房器具"],
+      "urgency": "中", "handling": "指定窓口への案内",
+      "slots": ["occurrence_time", "property_name"], "required": ["occurrence_time"],
+      "recommended": "登録された指定業者（ストーブ）への案内"
+    },
+    {
+      "id": "aircon", "label": "エアコン故障", "policy": "一次受付",
+      "keywords": ["エアコン", "クーラー", "冷房"],
+      "urgency": "低", "handling": "担当者確認",
+      "slots": ["detail", "occurrence_time", "property_name"], "required": ["detail"],
+      "questions": { "detail": "エアコンはどのような状態でしょうか？" }
+    },
+    {
+      "id": "intercom", "label": "インターホン故障", "policy": "一次受付",
+      "keywords": ["インターホン", "インタホン", "ドアホン", "チャイム", "呼び鈴"],
+      "urgency": "低", "handling": "担当者確認",
+      "slots": ["detail", "property_name"], "required": ["detail"],
+      "questions": { "detail": "インターホンはどのような状態でしょうか？" }
+    },
+    {
+      "id": "lost_key", "label": "鍵紛失", "policy": "登録された対応ルールに従う",
+      "keywords": ["鍵+なくし", "鍵+無くし", "鍵+紛失", "鍵+落と", "鍵+見つから", "カギ+なくし", "かぎ+なくし", "鍵をなく", "締め出", "閉め出", "インキー", "鍵が開かない", "鍵+折れ"],
+      "urgency": "中", "handling": "指定窓口への案内",
+      "slots": ["locked_out", "property_name"], "required": ["locked_out"],
+      "recommended": "登録された対応ルールに従い、鍵の対応窓口を案内",
+      "closing": "鍵のトラブルについては、登録された対応ルールに沿って対応窓口へご案内する想定です。こちらはデモのため、実際のご案内や手配は行われません。"
+    },
+    {
+      "id": "rent", "label": "家賃・滞納", "policy": "保証会社利用状況によって分岐",
+      "keywords": ["家賃", "滞納", "賃料", "支払いが遅れ", "支払いを待って", "振り込み", "振込", "引き落とし", "払えない", "支払えない"],
+      "urgency": "低", "handling": "判定保留",
+      "slots": ["guarantor"], "required": ["guarantor"],
+      "urgency_rules": [
+        { "when": { "slots": { "guarantor": "yes" } }, "urgency": "低", "handling": "指定窓口への案内", "recommended": "保証会社への連絡を案内" },
+        { "when": { "slots": { "guarantor": "no" } }, "urgency": "低", "handling": "担当者確認", "recommended": "担当者が支払い状況を確認" },
+        { "when": { "slots": { "guarantor": "unknown" } }, "urgency": "低", "handling": "判定保留", "recommended": "保証会社の利用状況を担当者が確認" }
+      ],
+      "closing_by_handling": {
+        "指定窓口への案内": "承知いたしました。保証会社をご利用の場合、本番環境ではご契約の保証会社へのご連絡をご案内する想定です。こちらはデモのため、実際のご案内は行われません。",
+        "判定保留": "承知いたしました。保証会社のご利用状況は担当者が確認する想定です。こちらはデモのため、実際の連絡は行われません。"
+      }
+    },
+    {
+      "id": "noise", "label": "騒音・生活トラブル", "policy": "一次受付",
+      "keywords": ["騒音", "うるさい", "うるさく", "足音", "隣人", "隣の部屋", "上の階の音", "近所トラブル", "ゴミ出し", "タバコの煙", "たばこの煙", "迷惑", "生活音"],
+      "urgency": "低", "handling": "担当者確認",
+      "slots": ["detail", "occurrence_time", "property_name"], "required": ["detail"],
+      "questions": { "detail": "どのような状況かを、差し支えない範囲で簡単にお聞かせいただけますか？" }
+    },
+    {
+      "id": "parking_violation", "label": "無断駐車", "policy": "一次受付",
+      "keywords": ["無断駐車", "勝手に停め", "勝手に止め", "勝手に駐車", "知らない車", "不審な車", "停められている", "止められている"],
+      "urgency": "中", "handling": "担当者確認",
+      "slots": ["occurrence_time", "property_name"], "required": ["occurrence_time"]
+    },
+    {
+      "id": "complaint", "label": "クレーム", "policy": "要件記録・担当者判断",
+      "keywords": ["クレーム", "苦情", "対応が悪", "不満", "納得できない", "納得いかない", "腹が立", "ひどい対応"],
+      "urgency": "中", "handling": "判定保留",
+      "slots": ["detail"], "required": ["detail"],
+      "questions": { "detail": "ご不満の内容を、要点だけお聞かせいただけますか？" },
+      "recommended": "要件を記録し担当者が判断",
+      "closing": "ご意見を承りました。内容を記録し、担当者が対応を判断する想定です。こちらはデモのため、実際の連絡は行われません。"
+    },
+    {
+      "id": "contract_change", "label": "契約内容の変更", "policy": "一次受付",
+      "keywords": ["契約+変更", "名義変更", "同居人", "入居者を追加", "契約者を", "連絡先の変更", "勤務先の変更", "契約内容"],
+      "urgency": "低", "handling": "担当者確認",
+      "slots": ["detail", "property_name"], "required": ["detail"],
+      "questions": { "detail": "どのような変更をご希望でしょうか？" }
+    },
+    {
+      "id": "pet", "label": "ペット飼育相談", "policy": "一次受付",
+      "keywords": ["ペット", "犬を飼", "猫を飼", "いぬを飼", "ねこを飼", "飼いたい", "飼っても", "小動物"],
+      "urgency": "低", "handling": "担当者確認",
+      "slots": ["detail", "property_name"], "required": ["detail"],
+      "questions": { "detail": "どのようなペットについてのご相談でしょうか？" }
+    },
+    {
+      "id": "parking", "label": "駐車場関連", "policy": "一次受付",
+      "keywords": ["駐車場", "駐輪場", "車を停めたい", "車を止めたい", "駐車スペース"],
+      "urgency": "低", "handling": "担当者確認",
+      "slots": ["detail", "property_name"], "required": ["detail"],
+      "questions": { "detail": "駐車場について、どのようなご用件でしょうか？" }
+    },
+    {
+      "id": "common_area", "label": "共用部分の不具合", "policy": "受付・記録",
+      "keywords": ["共用部", "共用廊下", "廊下の電気", "廊下の照明", "エントランス", "階段の電気", "エレベーター", "オートロック", "ゴミ置き場", "集合ポスト", "電球が切れ", "照明が切れ", "照明がつかない"],
+      "urgency": "低", "handling": "担当者確認",
+      "slots": ["location", "detail", "property_name"], "required": ["detail"],
+      "questions": { "location": "共用部分のどちらでしょうか？", "detail": "どのような不具合でしょうか？" },
+      "recommended": "受付内容を記録し担当者が確認"
+    },
+    {
+      "id": "move_out", "label": "解約・退去", "policy": "一次受付",
+      "keywords": ["解約", "退去", "引っ越すので", "引越しするので", "出ていく", "退室", "部屋を出"],
+      "urgency": "低", "handling": "担当者確認",
+      "slots": ["desired", "property_name"], "required": ["desired"],
+      "questions": { "desired": "退去のご予定時期の目安をお聞かせいただけますか？" },
+      "closing": "退去のご意向として承りました。解約の手続きや確定は担当者が確認する想定です。こちらはデモのため、実際の手続きは行われません。"
+    },
+    {
+      "id": "restoration", "label": "原状回復・敷金精算", "policy": "担当者判断",
+      "keywords": ["原状回復", "敷金", "退去費用", "修繕費", "クリーニング代", "精算"],
+      "urgency": "低", "handling": "判定保留",
+      "slots": ["detail", "property_name"], "required": ["detail"],
+      "questions": { "detail": "どのような点についてのご相談でしょうか？" },
+      "recommended": "担当者が内容を確認し判断",
+      "closing": "内容を承りました。費用や精算の内容は担当者が確認し判断する想定です。こちらはデモのため、実際の連絡は行われません。"
+    },
+    {
+      "id": "sales", "label": "営業電話", "policy": "取り次ぎせず終了",
+      "keywords": [],
+      "urgency": "低", "handling": "AI対応完結", "special": "sales"
+    },
+    {
+      "id": "other", "label": "その他", "policy": "一次受付",
+      "keywords": [],
+      "urgency": "判定保留", "handling": "担当者確認", "special": "other",
+      "slots": ["detail"], "required": ["detail"]
+    }
+  ]
+}

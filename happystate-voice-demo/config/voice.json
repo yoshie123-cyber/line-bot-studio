@@ -1,0 +1,25 @@
+{
+  "_comment": "音声設定。端末で利用できる音声は機種・OS・ブラウザで異なるため、preferred_voice_names の上から順に探し、見つからなければ端末の日本語音声を使います。",
+  "voice": {
+    "lang": "ja-JP",
+    "rate": 1.05,
+    "pitch": 1.0,
+    "volume": 1.0,
+    "prefer_female": true,
+    "preferred_voice_names": ["Kyoko", "O-Ren", "Google 日本語", "Microsoft Nanami", "Nanami", "Microsoft Ayumi", "Ayumi", "Microsoft Haruka", "Haruka", "Sayaka", "Mizuki"],
+    "female_name_hints": ["Kyoko", "O-Ren", "Nanami", "Haruka", "Ayumi", "Sayaka", "Mizuki", "Female", "女性"]
+  },
+  "recognition": {
+    "lang": "ja-JP",
+    "interim_results": true,
+    "restart_delay_ms": 250,
+    "post_speech_delay_ms": 400
+  },
+  "waveform": {
+    "use_mic_level": true,
+    "disable_mic_level_on_ios": true
+  },
+  "text_mode": {
+    "inactivity_seconds": 30
+  }
+}

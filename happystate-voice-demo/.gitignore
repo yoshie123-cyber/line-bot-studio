@@ -1,0 +1,16 @@
+# 秘密情報（絶対にコミットしない）
+.env
+.env.*
+!.env.example
+config/settings.php
+
+# 実行時データ（利用制限のカウンター等）
+storage/*
+!storage/.htaccess
+!storage/.gitkeep
+
+# テスト成果物
+tests/output/
+node_modules/
+*.log
+.DS_Store

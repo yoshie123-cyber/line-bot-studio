@@ -1,0 +1,571 @@
+{
+  "_comment": "水道設備会社向けデモ用の想定シナリオ。分類・質問・対応方針はこのファイルで変更できます。",
+  "id": "plumbing",
+  "label": "水道設備会社",
+  "company_label": "水道設備会社",
+  "greeting": "お電話ありがとうございます。水道設備会社のAI受付でございます。本日はどのようなご用件でしょうか？",
+  "dispatch": "修理手配",
+  "service_areas": [
+    "札幌市",
+    "江別市",
+    "北広島市",
+    "石狩市",
+    "当別町"
+  ],
+  "service_areas_note": "デモ用の登録情報です。実際の対応エリアではありません。",
+  "categories": [
+    {
+      "id": "leak",
+      "label": "水漏れ",
+      "policy": "発生箇所・状況確認",
+      "group": "water",
+      "rank": 1,
+      "keywords": [
+        "水漏れ",
+        "みずもれ",
+        "漏水",
+        "水が漏れ",
+        "水がもれ",
+        "漏れて",
+        "漏れている",
+        "ポタポタ",
+        "ぽたぽた",
+        "水が垂れ",
+        "したたって",
+        "滴って",
+        "にじんで"
+      ],
+      "urgency": "判定保留",
+      "handling": "担当者確認",
+      "slots": [
+        "location",
+        "ongoing",
+        "occurrence_time",
+        "area"
+      ],
+      "required": [
+        "location",
+        "ongoing"
+      ],
+      "questions": {
+        "ongoing": "現在も水が漏れ続けていますか？"
+      },
+      "urgency_rules": [
+        {
+          "when": {
+            "flags": [
+              "spreading"
+            ]
+          },
+          "urgency": "高",
+          "handling": "担当者への優先連携"
+        },
+        {
+          "when": {
+            "flags": [
+              "large_amount"
+            ],
+            "slots": {
+              "ongoing": "yes"
+            }
+          },
+          "urgency": "高",
+          "handling": "担当者への優先連携"
+        },
+        {
+          "when": {
+            "flags": [
+              "large_amount"
+            ]
+          },
+          "urgency": "高",
+          "handling": "担当者への優先連携"
+        },
+        {
+          "when": {
+            "slots": {
+              "ongoing": "yes"
+            }
+          },
+          "urgency": "中",
+          "handling": "担当者確認"
+        },
+        {
+          "when": {
+            "slots": {
+              "ongoing": "no"
+            }
+          },
+          "urgency": "低",
+          "handling": "担当者確認"
+        }
+      ]
+    },
+    {
+      "id": "massive_leak",
+      "label": "大量の漏水",
+      "policy": "緊急度の確認・優先連携",
+      "group": "water",
+      "rank": 2,
+      "keywords": [
+        "大量の水",
+        "大量に漏",
+        "大量の漏水",
+        "水浸し",
+        "水があふれ",
+        "水が溢れ",
+        "水が噴き出",
+        "水が吹き出"
+      ],
+      "urgency": "高",
+      "handling": "担当者への優先連携",
+      "slots": [
+        "location",
+        "ongoing",
+        "spread",
+        "area"
+      ],
+      "required": [
+        "location",
+        "ongoing"
+      ],
+      "questions": {
+        "ongoing": "現在も水が出続けていますか？"
+      },
+      "urgency_rules": [
+        {
+          "when": {
+            "slots": {
+              "ongoing": "no"
+            }
+          },
+          "urgency": "中",
+          "handling": "担当者への優先連携"
+        }
+      ]
+    },
+    {
+      "id": "pipe_burst",
+      "label": "配管破裂",
+      "policy": "緊急度の確認・優先連携",
+      "group": "water",
+      "rank": 3,
+      "keywords": [
+        "破裂",
+        "配管が割れ",
+        "管が割れ",
+        "水道管が割れ",
+        "配管が破れ",
+        "水道管が破れ",
+        "パイプが割れ",
+        "管が裂け"
+      ],
+      "urgency": "高",
+      "handling": "担当者への優先連携",
+      "slots": [
+        "location",
+        "ongoing",
+        "area"
+      ],
+      "required": [
+        "location",
+        "ongoing"
+      ],
+      "questions": {
+        "ongoing": "現在も水が出続けていますか？"
+      },
+      "urgency_rules": [
+        {
+          "when": {
+            "slots": {
+              "ongoing": "no"
+            }
+          },
+          "urgency": "中",
+          "handling": "担当者への優先連携"
+        }
+      ]
+    },
+    {
+      "id": "freeze",
+      "label": "水道管凍結",
+      "policy": "症状・状況確認",
+      "group": "water",
+      "rank": 2,
+      "keywords": [
+        "凍結",
+        "凍って",
+        "凍った",
+        "凍りつ",
+        "しばれて",
+        "水が出ない",
+        "水が出なく",
+        "水がでない"
+      ],
+      "urgency": "中",
+      "handling": "担当者確認",
+      "slots": [
+        "all_taps",
+        "occurrence_time",
+        "area"
+      ],
+      "required": [
+        "all_taps"
+      ],
+      "ack": "水道管の凍結についてですね。",
+      "urgency_rules": [
+        {
+          "when": {
+            "flags": [
+              "large_amount"
+            ]
+          },
+          "urgency": "高",
+          "handling": "担当者への優先連携"
+        }
+      ]
+    },
+    {
+      "id": "toilet_clog",
+      "label": "トイレ詰まり",
+      "policy": "状況確認",
+      "group": "clog",
+      "rank": 2,
+      "keywords": [
+        "トイレ+詰ま",
+        "トイレ+つま",
+        "トイレ+流れな",
+        "トイレ+流れません",
+        "便器+詰ま",
+        "トイレ+逆流"
+      ],
+      "urgency": "中",
+      "handling": "担当者確認",
+      "slots": [
+        "overflow",
+        "occurrence_time",
+        "area"
+      ],
+      "required": [
+        "overflow"
+      ],
+      "questions": {
+        "overflow": "便器から水があふれそうな状態でしょうか？"
+      },
+      "urgency_rules": [
+        {
+          "when": {
+            "slots": {
+              "overflow": "yes"
+            }
+          },
+          "urgency": "高",
+          "handling": "担当者への優先連携"
+        }
+      ]
+    },
+    {
+      "id": "drain_clog",
+      "label": "排水詰まり",
+      "policy": "発生箇所確認",
+      "group": "clog",
+      "rank": 1,
+      "keywords": [
+        "排水+詰ま",
+        "排水口",
+        "流れが悪",
+        "流れにくい",
+        "水が流れない",
+        "水が流れません",
+        "逆流",
+        "詰まって",
+        "詰まり"
+      ],
+      "urgency": "中",
+      "handling": "担当者確認",
+      "slots": [
+        "location",
+        "overflow",
+        "area"
+      ],
+      "required": [
+        "location"
+      ],
+      "questions": {
+        "location": "どちらの排水が詰まっていますか？"
+      },
+      "urgency_rules": [
+        {
+          "when": {
+            "slots": {
+              "overflow": "yes"
+            }
+          },
+          "urgency": "高",
+          "handling": "担当者への優先連携"
+        }
+      ]
+    },
+    {
+      "id": "faucet",
+      "label": "蛇口・水栓故障",
+      "policy": "修理依頼受付",
+      "keywords": [
+        "蛇口",
+        "水栓",
+        "カラン",
+        "シャワーヘッド",
+        "レバーが",
+        "ハンドルが",
+        "パッキン"
+      ],
+      "urgency": "低",
+      "handling": "担当者確認",
+      "slots": [
+        "location",
+        "detail",
+        "area"
+      ],
+      "required": [
+        "location"
+      ],
+      "questions": {
+        "detail": "蛇口はどのような状態でしょうか？"
+      },
+      "urgency_rules": [
+        {
+          "when": {
+            "flags": [
+              "large_amount"
+            ]
+          },
+          "urgency": "中",
+          "handling": "担当者確認"
+        }
+      ],
+      "group": "water",
+      "rank": 1.5
+    },
+    {
+      "id": "supply_equipment",
+      "label": "給水設備の故障",
+      "policy": "一次受付",
+      "keywords": [
+        "給水",
+        "受水槽",
+        "給水ポンプ",
+        "加圧ポンプ",
+        "水圧が弱",
+        "水の出が悪",
+        "水圧が低"
+      ],
+      "urgency": "中",
+      "handling": "担当者確認",
+      "slots": [
+        "detail",
+        "occurrence_time",
+        "area"
+      ],
+      "required": [
+        "detail"
+      ],
+      "questions": {
+        "detail": "どのような症状でしょうか？"
+      }
+    },
+    {
+      "id": "drainage_equipment",
+      "label": "排水設備の故障",
+      "policy": "一次受付",
+      "keywords": [
+        "排水ポンプ",
+        "浄化槽",
+        "排水管",
+        "汚水桝",
+        "汚水ます",
+        "排水設備",
+        "排水桝"
+      ],
+      "urgency": "中",
+      "handling": "担当者確認",
+      "slots": [
+        "detail",
+        "occurrence_time",
+        "area"
+      ],
+      "required": [
+        "detail"
+      ],
+      "questions": {
+        "detail": "どのような症状でしょうか？"
+      }
+    },
+    {
+      "id": "repair_request",
+      "label": "水道修理依頼",
+      "policy": "必要情報の確認",
+      "generic": true,
+      "desired_value": "修理希望",
+      "keywords": [
+        "修理をお願い",
+        "修理してほしい",
+        "修理して欲しい",
+        "直してほしい",
+        "直して欲しい",
+        "修理依頼",
+        "見てほしい",
+        "見て欲しい",
+        "修理に来",
+        "修理をしてもら",
+        "水道の修理"
+      ],
+      "urgency": "判定保留",
+      "handling": "担当者確認",
+      "slots": [
+        "detail",
+        "location",
+        "area"
+      ],
+      "required": [
+        "detail"
+      ],
+      "questions": {
+        "detail": "どのような症状か、簡単にお聞かせいただけますか？"
+      }
+    },
+    {
+      "id": "new_work",
+      "label": "新規工事依頼",
+      "policy": "工事内容の確認",
+      "keywords": [
+        "工事をお願い",
+        "工事を依頼",
+        "新しく設置",
+        "新設",
+        "取り付け",
+        "取付",
+        "増設",
+        "配管工事",
+        "引き込み工事",
+        "設置工事"
+      ],
+      "urgency": "低",
+      "handling": "担当者確認",
+      "slots": [
+        "detail",
+        "area"
+      ],
+      "required": [
+        "detail"
+      ],
+      "questions": {
+        "detail": "どのような工事をご希望でしょうか？"
+      }
+    },
+    {
+      "id": "reform",
+      "label": "リフォーム相談",
+      "policy": "一次受付",
+      "keywords": [
+        "リフォーム",
+        "リノベ",
+        "改装",
+        "交換したい",
+        "入れ替えたい",
+        "新しくしたい"
+      ],
+      "urgency": "低",
+      "handling": "担当者確認",
+      "slots": [
+        "detail",
+        "area"
+      ],
+      "required": [
+        "detail"
+      ],
+      "questions": {
+        "detail": "どちらのリフォームをご検討でしょうか？"
+      }
+    },
+    {
+      "id": "estimate",
+      "label": "見積もり依頼",
+      "policy": "希望内容の確認",
+      "generic": true,
+      "desired_value": "見積もり希望",
+      "keywords": [
+        "見積",
+        "みつもり",
+        "見積もり",
+        "相見積"
+      ],
+      "urgency": "低",
+      "handling": "担当者確認",
+      "slots": [
+        "detail",
+        "area"
+      ],
+      "required": [
+        "detail"
+      ],
+      "questions": {
+        "detail": "どのような内容のお見積もりをご希望でしょうか？"
+      },
+      "closing": "お見積もりのご依頼として承りました。金額は担当者が内容を確認したうえでご案内する想定です。こちらはデモのため、実際のご連絡は行われません。"
+    },
+    {
+      "id": "area_check",
+      "label": "対応エリア確認",
+      "policy": "デモ用登録情報に基づく案内",
+      "keywords": [
+        "対応エリア",
+        "対応地域",
+        "対応している地域",
+        "エリア内",
+        "エリアですか",
+        "対象地域",
+        "対応範囲",
+        "エリアを確認",
+        "地域を確認"
+      ],
+      "urgency": "低",
+      "handling": "AI対応完結",
+      "special": "area_check",
+      "slots": [
+        "area"
+      ],
+      "required": [
+        "area"
+      ],
+      "questions": {
+        "area": "お調べするエリアを、市区町村名でお聞かせいただけますか？"
+      },
+      "area_in": "{area}は、デモ用の登録情報では対応エリア内です。",
+      "area_out": "{area}は、デモ用の登録情報では対応エリアに含まれていないため、担当者が確認する想定です。"
+    },
+    {
+      "id": "sales",
+      "label": "営業電話",
+      "policy": "取り次ぎせず終了",
+      "keywords": [],
+      "urgency": "低",
+      "handling": "AI対応完結",
+      "special": "sales"
+    },
+    {
+      "id": "other",
+      "label": "その他",
+      "policy": "一次受付",
+      "keywords": [],
+      "urgency": "判定保留",
+      "handling": "担当者確認",
+      "special": "other",
+      "slots": [
+        "detail"
+      ],
+      "required": [
+        "detail"
+      ]
+    }
+  ]
+}
